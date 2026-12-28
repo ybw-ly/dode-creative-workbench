@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f18">
+<title>前沿雷达 · 项目前沿情报聚合</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🛰</div>
+      <div>
+        <h1>前沿雷达 <span class="en">Project Frontier Radar</span></h1>
+        <div class="sub">按订阅主题收集消息 · 本地聚合</div>
+      </div>
+    </div>
+    <nav class="pages">
+      <a class="on" href="/">情报流</a>
+      <a href="/briefing.html">每日简报</a>
+      <a href="/sources.html">信源看板</a>
+    </nav>
+  </header>
+
+  <details class="about-box" open>
+    <summary>关于本站 · 背景介绍</summary>
+    <div class="about-body">
+      <p><b>前沿雷达</b> 按主题关键词归类公开 RSS 和 Atom 文章。默认使用示例主题，点击刷新后联网采集。</p>
+      <p>信源以官方博客、GitHub Releases、arXiv 与行业媒体为主；数据只在本机 SQLite 保存。自动中译与卡片的「背景介绍」只调用本机 Ollama 兼容端点（<code>127.0.0.1:11434</code>），不调用外网翻译或云端模型。请仅在本机使用。</p>
+      <p class="muted">说明：项目—消息的关联由规则匹配（关键词命中），可能有误配或漏配，请以原文链接为准；带「论文」标签的条目来自 arXiv 摘要。</p>
+    </div>
+  </details>
+
+  <section class="stats" id="stats">
+    <div class="stat"><span class="k">近 7 天情报</span><b id="st7">–</b></div>
+    <div class="stat"><span class="k">近 30 天</span><b id="st30">–</b></div>
+    <div class="stat"><span class="k">登记项目</span><b id="stP">–</b></div>
+    <div class="stat"><span class="k">信源</span><b id="stS">–</b></div>
+    <div class="stat"><span class="k">上次刷新</span><b id="stR" class="small">–</b></div>
+    <button id="btnRefresh" class="btn ghost" type="button">刷新情报</button>
+  </section>
+  <div id="refreshMsg" class="msg"></div>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-box">
+        <div class="side-title">项目清单 <span class="muted" id="projCount"></span></div>
+        <div class="side-tip">点项目只看与它相关的消息</div>
+        <div id="projectList" class="project-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="controls">
+        <div class="search-row">
+          <input id="q" type="search" placeholder="搜索标题 / 摘要 / 项目 / 标签…" autocomplete="off">
+          <select id="sort" title="排序方式">
+            <option value="new">最新优先</option>
+            <option value="frontier">前沿分优先</option>
+          </select>
+        </div>
+        <div class="chip-row" id="windowChips">
+          <button data-days="1" type="button">24 小时</button>
+          <button data-days="3" type="button">3 天</button>
+          <button data-days="7" type="button" class="active">7 天</button>
+          <button data-days="30" type="button">30 天</button>
+          <button data-days="0" type="button">全部</button>
+        </div>
+        <div class="chip-row" id="catChips"></div>
+        <div class="chip-row" id="paceChips" title="快源=刷新间隔 < 6 小时（新闻/arXiv/博客）；慢源=≥ 6 小时（期刊等低频源）">
+          <button data-pace="" type="button" class="active">全部源</button>
+          <button data-pace="fast" type="button">快源</button>
+          <button data-pace="slow" type="button">慢源</button>
+        </div>
+        <div class="opts">
+          <label class="switch"><input id="autoTr" type="checkbox" checked><span>自动中译（本机）</span></label>
+          <label class="switch"><input id="matchedOnly" type="checkbox"><span>只看已关联项目</span></label>
+          <label class="switch"><input id="actionableOnly" type="checkbox"><span>只看可落地</span></label>
+          <span id="filterInfo" class="muted"></span>
+        </div>
+      </section>
+      <div id="feed" class="feed"><div class="empty">加载中…</div></div>
+      <div class="more-row"><button id="btnMore" class="btn" type="button" hidden>加载更多</button></div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>前沿雷达 v1.1 · 本地聚合 · 仅管理员可见</span>
+    <span>·</span>
+    <a href="/briefing.html">每日简报</a><span>·</span><a href="/sources.html">信源看板</a>
+  </footer>
+</div>
+<script src="/common.js"></script>
+<script src="/share-card.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

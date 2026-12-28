@@ -12,7 +12,15 @@ def connect():
 def articles(term):
  term=term.replace('_',' ').replace('%',' ').strip()
  if not term:return {'error':'需要具体检索词，不使用通配符','items':[]}
- return {'items':[], 'total':0, 'asof':None}
+ path=Path(os.getenv('FRONTIER_DB',HERE.parents[1]/'radar/data/frontier.db'))
+ if not path.is_file():return {'items':[], 'total':0, 'asof':None}
+ try:
+  with contextlib.closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as c:
+   c.row_factory=sqlite3.Row
+   rows=c.execute("select title,title_zh,link,fetched_at from articles where instr(lower(title),lower(?)) or instr(lower(title_zh),lower(?)) order by fetched_at desc limit 5",(term,term))
+   items=[dict(title=i['title_zh'] or i['title'],link=i['link']) for i in rows]
+   return dict(items=items,total=len(items),asof=c.execute('select max(fetched_at) from articles').fetchone()[0])
+ except sqlite3.Error:return {'items':[], 'error':'文章库暂不可用'}
 def listing():
  with connect() as c:return [json.loads(x[0]) for x in c.execute('select payload from gaps order by rowid desc')]
 def change(x,stock):
@@ -53,4 +61,3 @@ def change(x,stock):
   g['history'].append(dict(action=action,note=str(x.get('note',''))[:180],key=x.get('key',''),at=datetime.datetime.now().isoformat(timespec='seconds')))
   c.execute('insert or replace into gaps values(?,?)',(i,json.dumps(g,ensure_ascii=False)))
  return g
-

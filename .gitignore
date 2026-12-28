@@ -15,3 +15,8 @@ result.json
 motion/library/
 *.glb
 *.zip
+
+scene/dist/
+.venv/
+*.db-*
+*.battlemap.json

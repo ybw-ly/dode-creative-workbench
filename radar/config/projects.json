@@ -1,0 +1,101 @@
+{
+  "count": 7,
+  "projects": [
+    {
+      "id": "demo-0",
+      "name": "视频创作",
+      "category": "AI 视频与图像",
+      "keywords": [
+        "video generation",
+        "minimax",
+        "comfyui"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-1",
+      "name": "图像工作流",
+      "category": "AI 视频与图像",
+      "keywords": [
+        "comfyui",
+        "lora"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-2",
+      "name": "本地推理",
+      "category": "AI 视频与图像",
+      "keywords": [
+        "qwen4",
+        "local llm"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-3",
+      "name": "角色扮演",
+      "category": "跑团与桌面创作",
+      "keywords": [
+        "ttrpg",
+        "tabletop rpg",
+        "foundry vtt"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-4",
+      "name": "桌面地图",
+      "category": "跑团与桌面创作",
+      "keywords": [
+        "foundry vtt",
+        "ttrpg",
+        "d&d"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-5",
+      "name": "三维编辑器",
+      "category": "跑团与桌面创作",
+      "keywords": [
+        "blender",
+        "three.js",
+        "gltf"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    },
+    {
+      "id": "demo-6",
+      "name": "前沿雷达",
+      "category": "知识管理与内容工具",
+      "keywords": [
+        "rss",
+        "atom",
+        "feed reader"
+      ],
+      "desc": "示例订阅主题",
+      "status": "示例",
+      "path": "",
+      "endpoint": ""
+    }
+  ]
+}

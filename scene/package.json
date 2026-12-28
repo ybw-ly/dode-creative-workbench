@@ -1,7 +1,21 @@
 {
   "dependencies": {
+    "@xyflow/react": "12.12.1",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2",
     "gltf-validator": "2.0.0-dev.3.10",
     "json-logic-js": "2.0.5",
-    "minisearch": "7.3.0"
+    "konva": "10.14.0",
+    "lucide-react": "1.96.0",
+    "minisearch": "7.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-konva": "19.3.2",
+    "three": "0.180.0",
+    "zustand": "5.1.1"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.cjs"
   }
 }

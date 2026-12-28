@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f18">
+<title>每日简报 · 前沿雷达</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🛰</div>
+      <div><h1>前沿雷达 <span class="en">Briefing</span></h1><div class="sub">按项目分类汇总的前沿简报 · 每 60 分钟刷新</div></div>
+    </div>
+    <nav class="pages"><a href="/">情报流</a><a class="on" href="/briefing.html">每日简报</a><a href="/sources.html">信源看板</a></nav>
+  </header>
+  <div class="page-head">
+    <h1 id="briefTitle">每日简报</h1>
+    <div class="chip-row" id="bWindows">
+      <button data-days="1" type="button">24 小时</button>
+      <button data-days="3" type="button" class="active">3 天</button>
+      <button data-days="7" type="button">7 天</button>
+      <button data-days="30" type="button">30 天</button>
+      <button id="btnPrint" type="button">🖨 打印 / 存 PDF</button>
+    </div>
+  </div>
+  <div class="about-box" id="bMeta">加载中…</div>
+  <div class="about-box" id="qbriefBox">
+    <b>Qwen 可落地简报（每天 08:00 后由本机 Qwen 自动生成 · 只选集「可落地」标签的学科条目）</b>
+    <div id="qbriefBody" class="muted">加载中…</div>
+  </div>
+  <div class="topp" id="topProjects" hidden></div>
+  <div class="brief-grid" id="briefGrid"></div>
+  <footer class="foot"><a href="/">← 返回情报流</a><span>·</span><span>前沿雷达 · 仅管理员可见</span></footer>
+</div>
+<script src="/common.js"></script>
+<script src="/briefing.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "site_name": "前沿雷达",
+  "site_subtitle": "项目前沿情报聚合",
+  "version": "1.2.0",
+  "host": "127.0.0.1",
+  "port": 8797,
+  "db": "data/frontier.db",
+  "refresh_minutes": 60,
+  "fetch_timeout": 12,
+  "max_workers": 8,
+  "per_feed_cap": 24,
+  "keep_days": 60,
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_model": "qwen3:14b",
+  "translate_timeout": 90,
+  "background_timeout": 90,
+  "auto_refresh": false,
+  "proxy": "",
+  "qbrief_enabled": false,
+  "qbrief_hour": 8,
+  "qbrief_hours": 24,
+  "qbrief_timeout": 600
+}
