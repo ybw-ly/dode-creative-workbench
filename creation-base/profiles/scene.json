@@ -1,0 +1,218 @@
+{
+  "format": "creation-profile-1",
+  "id": "scene",
+  "name": "场景",
+  "example": "给维修站做一段带气密舱门的科幻走廊",
+  "levels": [
+    "整体",
+    "模块",
+    "构件",
+    "细节"
+  ],
+  "guide": "先用能覆盖主要空间的整体。只有入口或管线不合适时，保留走廊、分开检查连接和外观。名称像可动件也要查真实动画。",
+  "desk": "共用",
+  "fields": {
+    "format": {
+      "label": "形式",
+      "choices": [
+        "GLB",
+        "OBJ",
+        "参数件"
+      ],
+      "hint": "选择下游工具能读取的格式。"
+    },
+    "animation": {
+      "label": "内置动画",
+      "choices": [
+        "有",
+        "无"
+      ],
+      "hint": "没有片段仍可能手工装配。未检查和明确没有要分开。"
+    },
+    "license": {
+      "label": "馆藏许可",
+      "choices": [
+        "CC0",
+        "1.0"
+      ],
+      "hint": "这是目录原文，外发还需核对来源。"
+    },
+    "width": {
+      "label": "净宽 mm",
+      "choices": [],
+      "hint": "量通行净宽，统一用毫米。没有单位不能直接比较。"
+    },
+    "series": {
+      "label": "系列",
+      "choices": [],
+      "hint": "相同系列不保证接点兼容。"
+    }
+  },
+  "synonyms": {
+    "走廊": [
+      "corridor",
+      "回廊",
+      "过道"
+    ],
+    "舱门": [
+      "airlock door",
+      "sliding door",
+      "气闸门",
+      "气密门",
+      "舱口"
+    ],
+    "气密舱门": [
+      "airlock door",
+      "密封舱门"
+    ],
+    "推拉门": [
+      "sliding door",
+      "移门"
+    ],
+    "管道": [
+      "pipe",
+      "管线",
+      "配管"
+    ],
+    "直管段": [
+      "pipe"
+    ],
+    "窗户": [
+      "window",
+      "窗框"
+    ],
+    "灯具": [
+      "light",
+      "lamp",
+      "灯"
+    ],
+    "地板": [
+      "floor",
+      "甲板"
+    ],
+    "楼梯": [
+      "stairs",
+      "staircase"
+    ],
+    "楼房": [
+      "building",
+      "楼体",
+      "建筑",
+      "房屋"
+    ],
+    "仓库": [
+      "warehouse"
+    ],
+    "门板": [
+      "door panel",
+      "门扇"
+    ],
+    "卷帘门": [
+      "roller shutter door",
+      "rollershutter door",
+      "rolling shutter door",
+      "garage door",
+      "车库门"
+    ],
+    "卷帘窗": [
+      "roller shutter window",
+      "rollershutter window",
+      "rolling shutter window"
+    ],
+    "卷帘": [
+      "roller shutter",
+      "rollershutter",
+      "rolling shutter"
+    ],
+    "气闸": [
+      "airlock"
+    ]
+  },
+  "patterns": [
+    {
+      "match": [
+        "走廊",
+        "过道",
+        "corridor"
+      ],
+      "query": "走廊",
+      "parts": [
+        "舱门",
+        "管道",
+        "灯具",
+        "地板"
+      ],
+      "guide": "先看走廊断面和通行空间，再选入口、管道和照明。"
+    },
+    {
+      "match": [
+        "管道",
+        "管线"
+      ],
+      "query": "管道",
+      "parts": [
+        "直管段",
+        "弯头",
+        "接头"
+      ],
+      "guide": "分开比口径、转弯半径和接口。"
+    },
+    {
+      "match": [
+        "卷帘门",
+        "车库门"
+      ],
+      "query": "卷帘门",
+      "parts": [
+        "卷筒",
+        "门板",
+        "导轨"
+      ],
+      "guide": "核对顶部净高，避免把推拉门误作卷帘门。"
+    },
+    {
+      "match": [
+        "舱门",
+        "airlock",
+        "密封门",
+        "气闸"
+      ],
+      "query": "舱门",
+      "parts": [
+        "门框",
+        "门板",
+        "导轨"
+      ],
+      "guide": "先核对门洞与开合方向。需要内置动画时，把它设成必须。"
+    },
+    {
+      "match": [
+        "楼房",
+        "楼体",
+        "一栋楼",
+        "老楼",
+        "住宅",
+        "建筑"
+      ],
+      "query": "楼房",
+      "parts": [
+        "窗户",
+        "门板",
+        "管道"
+      ],
+      "guide": "仅局部翻新时保留主体，单独修改门窗。"
+    },
+    {
+      "match": [
+        "仓库"
+      ],
+      "query": "仓库",
+      "parts": [
+        "卷帘门",
+        "窗户",
+        "灯具"
+      ],
+      "guide": "先确认出入口用途和净空。"
+    }
+  ]
+}

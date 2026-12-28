@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.pyc
+*.sqlite*
+*.db*
+*.log
+.env*
+*.bak*
+data/
+optional/
+backups/
+vendor/
+viewer.js
+result.json
+motion/library/
+*.glb
+*.zip

@@ -1,0 +1,16 @@
+.layout:has(.pd){--lh:clamp(302px,23vw,370px)}
+.pd,.pilotNative{grid-area:left;min-height:0;display:flex;flex-direction:column;position:relative;background:#171f24;border-right:1px solid #35404a}
+.pilotNative>aside{flex:1}.pdTop{background:#202b31;padding:12px 13px 0}.pdBody{overflow:auto;padding:12px 14px 50px;scrollbar-width:thin;overflow-wrap:anywhere}
+.pd b{color:#b3eedc;font-size:14px}.pdTop b{font-size:17px;margin-right:auto}.pdTop span{color:#efbb84;font-size:11px}
+.pd button,.pilotNative>button,.pd input:not([type=checkbox]),.pd select,.pd textarea{border:1px solid #405157;background:#263339;color:#e3edef;border-radius:6px;padding:6px 8px;cursor:pointer;font:inherit;font-size:12px;line-height:1.5;height:auto}
+.pd button:hover,.pd button.active,.pd button.pdGo{background:#265f55;color:#c9ffed;border-color:#508779}
+.pd button:disabled{opacity:.42;cursor:default}.pd nav,.pdRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0}
+.pd nav{margin:10px 0 0}.pd nav button{flex:1;border-radius:6px 6px 0 0;padding:8px 2px}
+.pd .pdExample{width:100%;text-align:left;margin-top:6px}.pd h3{font-size:14px;font-weight:600;margin:14px 0 7px;color:#e3eaec}
+.pd article{padding:10px;margin:10px 0;background:#202b31;border-radius:9px;border:1px solid #39464f}.pd article article{padding:6px}
+.pdItem{display:flex;align-items:center;gap:9px}.pd img{width:65px;height:65px;object-fit:contain;background:#10181b;border-radius:5px}
+.pd small,.pd em,.pd a,.pd summary{display:block;margin:5px 0;color:#a9bbc4;font-size:12px;font-style:normal;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
+.pd a,.pd summary{color:#98dfd0;cursor:pointer}.pd em{color:#f7bf85}.pd .learn{font-size:12px;color:#b1d4d3;border-left:2px solid #639e99;padding:7px 10px;background:#213035;margin:12px 0;line-height:1.65}
+.pd input:not([type=checkbox]),.pd textarea{width:100%;cursor:text;background:#10191e;resize:vertical;font-size:13px}.pdRow input:not([type=checkbox]){flex:1;min-width:75px}.pd label{display:inline-flex;align-items:center;gap:3px;font-size:12px;margin:3px 6px 4px 0}
+.pd .coach{padding:6px 10px;border:1px solid #39464f;border-radius:8px;margin-top:8px}.pd .coach button{margin-top:7px}.pd .coach p{line-height:1.75;font-size:13px;color:#caece4}
+.pd .pdWait{position:absolute;inset:0;background:#10181b99;display:grid;place-items:center;color:#c7ffec}

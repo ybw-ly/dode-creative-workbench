@@ -1,0 +1,83 @@
+{
+  "application": "creation-base",
+  "version": 1,
+  "release": "0.3.0",
+  "transport": {
+    "base": "http://127.0.0.1:8826/api",
+    "host": "loopback",
+    "method": "JSON / UTF-8",
+    "headers": {
+      "X-Creation-Base": "1",
+      "Content-Type": "application/json"
+    },
+    "expectedRevision": "project.rev",
+    "operationId": "token",
+    "stale": 409,
+    "invalid": 422
+  },
+  "read": {
+    "/start": "领域、项目、来源与本机适配器",
+    "/project?project=…&node=…": "节点、要求、试用、回件、按副本匹配的 destinations 和 jobs",
+    "/progress?project=…&node=…": "本分支的修订、条件版本及任务进度。coach 为本机指导，其余键为缺口单号。只有条件未变时返回指导结果。",
+    "/search?project=…&node=…&role=素材": "同域排序、覆盖与冲突",
+    "/papers?q=…": "研读、书目、原文命中页",
+    "/inbox": "缺口与原位置",
+    "/ticket?project=…&node=…&gap=…": "creation-gap-1",
+    "/weave?project=…": "weave-sources-1",
+    "/export?project=…": "creation-project-1",
+    "/template?id=…": "creation-profile-1",
+    "/ris": "RIS",
+    "/acceptance": "单次实测记录",
+    "/tools": "本机加工能力、参数和输出类型",
+    "/crafted?handle=…": "暂存副本。也可以传 id 和 version 读取已存素材文件。下载使用 download=1。"
+  },
+  "post": {
+    "/new": {
+      "idea": "任务原句",
+      "profile": "领域 id",
+      "direction": "可选，来自同一原句的方向 key。锁定素材版本并放入对比。"
+    },
+    "/profile": {
+      "profile": "creation-profile-1",
+      "resources": "可选种子资源数组"
+    },
+    "/command": {
+      "project": "p…",
+      "node": "n…",
+      "rev": 1,
+      "token": "单次操作的唯一 ID",
+      "action": "edit | split | pin | decline | restore | trial | adjust | adopt | undo | cancel | custom | lock | publish | gap | discover | stage | approve | reject | returned | reopen | withdraw | guide | collect | incubate"
+    },
+    "/acquire": "登记的外部采集器，校验后放入待审区",
+    "/offer": "用户明确送回，按登记原点和节点检查",
+    "/ack": "原工具回执，preview 试装、applied 接收、saved 保存、exported 发起导出、rejected 拒绝、undone 撤回、error 未接收。原工具标识、地址与回件编号须一致",
+    "/suggest": "可选的本地模型。返回建议，不写入条件",
+    "/add": "单条本机资源",
+    "/note": "研读笔记",
+    "/incubate/context": "按 row、book、term、proof 本地回查命中处前后各最多 200 字，不写入项目。内容已变返回 409。",
+    "/incubate": {
+      "profile": "领域 id 或传 project、node 读取已有条件",
+      "idea": "最多 180 字。只读检索，返回原件、资料、线索和建议，不会自动试用。"
+    },
+    "/craft": {
+      "open": "id 和 version，或本机导入。返回 handle，暂存 45 分钟。",
+      "run": "handle、op 和 args。返回新的 handle。",
+      "save": "handle 和 name。只写独立副本。"
+    }
+  },
+  "roles": [
+    "参考",
+    "规范",
+    "素材",
+    "工具",
+    "工作流"
+  ],
+  "receipt": "creation-return-1，必须携带 request、project、node、basis、component、sha256。摘要按 UTF-8 JSON 字段名升序紧凑序列计算。",
+  "limits": [
+    "仅本机，不接受跨域 HTTP 读写",
+    "领域种子不运行脚本",
+    "回件验收入库、原工具试用和实际采纳分别记录",
+    "工坊摆放参数用于试装，下载 GLB 时保留原坐标。",
+    "动画在底座预览和 GLB 中保留。原工坊只用静态外形。"
+  ]
+}

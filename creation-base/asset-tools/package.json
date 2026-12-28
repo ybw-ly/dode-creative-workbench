@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "cannon-es": "0.20.0",
+    "esbuild": "0.25.12",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "opencc-js": "1.0.5",
+    "sharp": "0.35.6",
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "build": "esbuild geometry.ts --bundle --platform=node --outfile=vendor/geometry.cjs && esbuild ../web/viewer.ts --bundle --format=iife --outfile=../web/viewer.js --alias:three=three"
+  }
+}

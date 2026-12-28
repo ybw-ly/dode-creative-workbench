@@ -1,0 +1,28 @@
+.craftbox{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(285px,1fr);gap:22px;align-items:start}
+.craftbox>.stack,.craftviewer,.craftpanel,.craftparams>*{min-width:0}
+.craftparams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.craftparams .field:only-child,.craftparams .field:has(textarea),.craftparams .field:has(#craft-clip),.craftparams .field:has(#craft-second){grid-column:1/-1}
+.craftbox input:not([type=checkbox]),.craftbox textarea,.craftbox select{max-width:100%;width:100%;min-width:0}
+.craftbox input[type=color]{padding:3px;height:38px}
+.craftcheck{display:flex;align-items:center;gap:7px;font-size:13px;min-height:38px}
+.craftviewer{background:var(--pale);border-radius:12px;overflow:hidden}
+.craftviewer canvas{display:block;width:100%;height:clamp(215px,36vh,370px);touch-action:none}
+.craftviewer .row,.craftviewer [data-player=note]:not(:empty){padding:8px}
+.craftviewer input[type=range]{max-width:100%;flex:1 1 44px;accent-color:var(--teal);padding:0}
+.craftviewer output{font-size:12px;font-variant-numeric:tabular-nums}
+.craftviewer [data-player=note]:empty{display:none}
+.craftimg{background-color:#e7eae6;background-image:conic-gradient(#cbcfcd 25%,transparent 25% 50%,#cbcfcd 50% 75%,transparent 75%);background-size:22px 22px;text-align:center;line-height:0;border-radius:10px;overflow:hidden}
+.craftimg img{width:100%;height:clamp(210px,37vh,350px);object-fit:contain}
+.crafttext,.craftdiff{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-radius:10px;background:var(--pale);max-height:310px;overflow:auto;font:14px/1.72 var(--font)}
+.craftdiff{font-size:12px;max-height:150px}
+.craftdiff>*{display:block}
+.craftdiff del{color:var(--rose)}
+.craftdiff ins{color:var(--teal)}
+.craftpath{font-size:12px;color:var(--gray);line-height:1.8}
+.craftbox .hint{overflow-wrap:anywhere}
+.craftpath span{display:inline-block;color:var(--teal);padding:2px 6px;background:var(--light);border-radius:5px}
+.craftpanel .row{row-gap:5px}
+.thumb.sprite{object-fit:contain;background:#304446}
+@media(max-width:760px){.craftbox{grid-template-columns:minmax(0,1fr);gap:14px}.craftviewer canvas{height:230px}.crafttext{max-height:190px}.craftimg img{height:225px}}
+
+@media(max-width:720px){.idea-heading>small{flex-basis:100%}.idea-heading h3{min-width:8em;overflow-wrap:anywhere}.idea-heading .thumb{width:56px;height:56px}}
