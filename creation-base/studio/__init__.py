@@ -41,12 +41,15 @@ def imported(store,r):
     if rid.startswith('model:'):
         conf=load(store.config) if store.config.is_file() else []
         cfg=next((s for s in conf if s['kind']=='models' and s['name']==r['source']),None)
-        need(cfg and cfg.get('endpoint') in ['http://127.0.0.1:5181/api/catalog','http://127.0.0.1:5182/api/catalog'],'原馆未登记')
+        need(sources.catalog_allowed(store,cfg),'原馆未登记')
         items=sources.fetch_local(cfg['endpoint'])['items']
         item=next((z for z in items if z['key']==rid[6:]),None)
         need(item and item.get('name')==r['name'] and item.get('path'),'馆藏已变更，请刷新原馆',409)
         path=Path(item['path']).resolve()
         roots=[Path(cfg['allowedRoot']).resolve()]
+        if cfg.get('importedRoot') and item.get('family')=='own':
+            roots.append(Path(cfg['importedRoot']).resolve())
+        need(not item.get('revision') or str(item['revision'])==r['stamp'],'原件已变更，请同步目录后重试',409)
         need(any(path.is_relative_to(t) for t in roots) and path.is_file() and path.suffix.lower() in ('.obj','.glb'),'仅支持原馆登记的 GLB 或 OBJ 原件')
         need(0<path.stat().st_size<=MAX,'模型上限 24 MB，请先在原工具分件')
         return path.read_bytes(),path.suffix.lower()[1:]

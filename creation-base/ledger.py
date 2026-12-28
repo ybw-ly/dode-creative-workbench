@@ -198,6 +198,14 @@ def command(c,d,feeds=None):
             phrase=string(d.get('q',''),'检索词',160,True)
             g['discovery']=intake.discovery(c,p,n,phrase)
             intake.log(g,None,'重新检索情报',phrase)
+        elif op=='stage' and d.get('catalogId'):
+            need(prof['id']=='scene' and g['state'] in ('open','reopened'),'需要一个待查的场景缺口',409)
+            r=matcher.current(c,d['catalogId'])
+            need(r['scope']=='scene' and r['id'].startswith(('model:','kit:')),'请选择已登记的场景资源')
+            need(r['version']==d.get('version'),'目录版本已更新，请重新选择',409)
+            need(not any(x['status']=='rejected' and x['id']==r['id'] and x['version']==r['version'] for x in g['returns']),'这一版本已退回，请更换候选',409)
+            g['pending']=r
+            intake.log(g,'staged','从场景目录送回，等待验收',r['name'])
         elif op=='stage': intake.stage(p,n,g,d)
         elif op=='collect':
             feed=next((x for x in (feeds or []) if x['name']==d.get('provider')),None)
@@ -209,6 +217,8 @@ def command(c,d,feeds=None):
             intake.reject(g,string(d.get('why'),'退回理由',500))
         elif op=='returned':
             need(g['state']=='returned','请先验收回件')
+            if g['returned']['id'].startswith(('model:','kit:')):
+                need(matcher.current(c,g['returned']['id'])['version']==g['returned']['version'],'目录版本已更新，请退回后重新选择',409)
             begin_trial(p,n,g['returned'],g['id']);intake.log(g,'trial','在原节点新建试用副本')
         elif op=='withdraw':
             need(g['state'] not in ('closed','withdrawn','trial'),'结束或退出当前试用后再操作')
@@ -232,4 +242,3 @@ def command(c,d,feeds=None):
     store_project(c,p,n,op,info)
     if token: c.execute('insert into idempotence values(?,?,?,?,?)',(p['id'],token,digest(d),next_['id'],p['rev']))
     return p,next_
-

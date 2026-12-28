@@ -81,7 +81,7 @@ class Local(http.server.BaseHTTPRequestHandler):
                     r=c.execute("select e.source from entries e join sources s on e.source=s.name where s.kind='models' and e.id=?",(rid,)).fetchone()
                 need(r,'目录中未找到此资源',404)
                 conf=next((s for s in load(store.config) if s['name']==r[0] and s['kind']=='models'),None)
-                if conf and conf.get('endpoint') in ('http://127.0.0.1:5182/api/catalog','http://127.0.0.1:5181/api/catalog'):
+                if sources.catalog_allowed(store,conf):
                     from intake import NoRedirect
                     url=conf['endpoint'].removesuffix('/catalog')+'/thumb?'+urllib.parse.urlencode({'key':rid[6:]})
                     try:
@@ -150,4 +150,3 @@ if __name__=='__main__':
         else:
             import ctypes
             ctypes.windll.user32.MessageBoxW(None,'无法启动本地底座。请检查 8826 端口和数据目录。\n'+type(exc).__name__,'创作底座',16)
-

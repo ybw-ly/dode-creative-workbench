@@ -40,6 +40,13 @@ class Pilot(serve.UI):
   origin=self.headers.get('Origin')
   if host not in ['127.0.0.1:'+str(port),'localhost:'+str(port)] or (origin and origin!='http://'+host and self.headers.get('Sec-Fetch-Mode')!='navigate'):return self.data({'error':'仅本机访问'},403)
   u=url.urlsplit(self.path);p=u.path
+  if p in ('/','/index.html') and self.command in ('GET','HEAD'):
+   template=(RAD if port==rad else serve.DIST)/'index.html'
+   attr='<html data-base-port="'+str(int(os.environ.get('BASE_PORT','8826')))+'"'
+   body=template.read_text('utf-8').replace('<html',attr,1).encode()
+   self.header(len(body),'text/html; charset=utf-8')
+   if self.command=='GET':self.wfile.write(body)
+   return
   if p=='/api/intake' and self.command=='GET':return self.data(intake.listing())
   if p in ('/api/intake','/api/intake/coach','/api/intake/check') and self.command=='POST':
    if self.headers.get('X-Studio')!='battlemap-3d' or (origin and origin!='http://'+host):return self.data({'error':'仅限本机工作台'},403)

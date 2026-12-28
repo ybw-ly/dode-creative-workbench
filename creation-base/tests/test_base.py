@@ -400,5 +400,24 @@ class Base(unittest.TestCase):
             self.assertTrue(all('素材' not in x['resource']['roles'] for x in found['items'] if x['resource']['id'].startswith('bench:')))
         self.create('scene','卷帘门')
         self.assertEqual(self.results(q='卷帘门')['count'],0)
-if __name__=='__main__':unittest.main(verbosity=2)
 
+    def test_41_catalog_return_is_bound_to_version_and_gap(self):
+        self.create('scene','舱门')
+        g=self.gap()
+        r=record(id='model:demo',scope='scene',name='推拉门',rights='程序示例',proof='静态模型')
+        with self.store.tx(True) as c:sources.write(c,r)
+        def stage(version):
+            return self.go('stage',gap=g,catalogId=r['id'],version=version)
+        with self.assertRaises(Problem):stage('invalid')
+        stage(r['version'])
+        self.go('reject',gap=g,why='需要新版')
+        with self.assertRaises(Problem):stage(r['version'])
+        r=record(**{**r,'stamp':'v2'})
+        with self.store.tx(True) as c:sources.write(c,r)
+        stage(r['version'])
+        with self.store.tx(True) as c:sources.write(c,record(**{**r,'name':'新版推拉门'}))
+        with self.assertRaises(Problem):self.go('approve',gap=g,review=True,why='核验',version=r['version'])
+        with self.store.tx(True) as c:c.execute('delete from entries where id=?',(r['id'],))
+        with self.assertRaises(Problem):self.go('approve',gap=g,review=True,why='核验',version=r['version'])
+
+if __name__=='__main__':unittest.main(verbosity=2)

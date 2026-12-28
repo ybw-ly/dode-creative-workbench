@@ -41,11 +41,11 @@ class Store:
     def __init__(self,folder,bootstrap=True):
         self.base=Path(folder).resolve()
         self.base.mkdir(parents=True,exist_ok=True)
-        self.db=self.base/'state.sqlite';self.bib=self.base/'evidence.sqlite';self.config=self.base/'sources.json'
+        self.db=self.base/'state.sqlite';self.bib=self.base/'evidence.sqlite';self.config=Path(os.getenv('DODE_RUNTIME',self.base))/'sources.json'
         self.collector=collector.Adapter(self.base)
         from studio import Studio
         self.studio=Studio(self)
-        self.hosts=load(self.base/'hosts.json') if (self.base/'hosts.json').is_file() else {}
+        self.hosts=load(self.config.with_name('hosts.json')) if (self.config.with_name('hosts.json')).is_file() else {}
         self.feeds=load(self.base/'feeds.json') if (self.base/'feeds.json').is_file() else []
         self.coach=load(self.base/'coach.json') if (self.base/'coach.json').is_file() else None
         if bootstrap:
@@ -55,7 +55,7 @@ class Store:
                 ledger.init(c);handoff.init(c);jobs.init(c)
                 for f in sorted((ROOT/'profiles').glob('*.json')):
                     pf=profile(load(f));c.execute('insert or ignore into profiles values(?,?)',(pf['id'],dump(pf)))
-                if not c.execute('select 1 from sources limit 1').fetchone():
+                if os.getenv('DODE_RUNTIME') or not c.execute('select 1 from sources limit 1').fetchone():
                     sources.refresh(c,self.base,self.config)
     @contextmanager
     def tx(self,write=False):
@@ -68,7 +68,7 @@ class Store:
         projects=many(c,'select id,title,profile,rev,at from projects order by at desc,rowid desc')
         return dict(version=VERSION,projects=projects,profiles=decode(c.execute('select payload from profiles order by rowid')),
           sources=sources.listing(c),evidence=evidence.stats(self.bib),coach=self.coach.get('model') if self.coach else None,
-          roles=ROLES,hosts=self.hosts,collector=self.collector.info(),feeds=[i['name'] for i in self.feeds])
+          roles=ROLES,hosts=self.hosts,radar=('http://127.0.0.1:'+os.environ['FRONTIER_PORT'] if os.getenv('DODE_RUNTIME') else ''),collector=self.collector.info(),feeds=[i['name'] for i in self.feeds])
     def state(self,c,p,n):
         prof=p['profile']
         tree=[]
@@ -96,6 +96,15 @@ class Store:
             group=params.get('group',''),limit=int(params.get('limit',20)),offset=int(params.get('offset',0)),all_scopes=all_scopes,expand=n['expand'])
     def api(self,method,path,d):
         need(type(d)==dict,'请求需要 JSON 对象')
+        if os.getenv('DODE_RUNTIME') and method=='POST':
+            if path=='/sync-local':
+                return self.refresh('场景模型')+self.refresh('前沿雷达')
+            if (path=='/new' and d.get('profile')=='scene') or (path=='/offer' and d.get('desk')=='scene') or (
+                    path=='/command' and d.get('action') in ('stage','approve','returned')):
+                self.refresh('场景模型')
+            if path=='/command' and d.get('action') in ('gap','discover'):
+                self.refresh('前沿雷达')
+                self.refresh('场景模型')
         if method=='POST' and path=='/incubate/context':
             import incubate
             return incubate.context(d)
@@ -196,4 +205,3 @@ class Store:
                     c.execute('insert or replace into sticky values(?,?,?)',(k,text,now()))
                     return dict(saved=True)
         raise Problem('未找到接口',404)
-

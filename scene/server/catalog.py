@@ -109,6 +109,9 @@ class Catalog:
    errors=[];resolved={}
    def register(item,model,preview,source,folder):
     if model.suffix.lower()not in ('.glb','.obj','.vrm'):return
+    if model.is_file():
+     stat=model.stat()
+     item['revision']=str(stat.st_size)+'-'+str(stat.st_mtime_ns)
     item.update(kind=model.suffix[1:].upper(),path=str(model),parent=str(folder))
     resolved[item['key']]=(item,model,preview,source)
    try:

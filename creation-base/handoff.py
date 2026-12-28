@@ -66,6 +66,9 @@ def offer(c,d,collector,config):
     need(ev and not ev['stale'] and ev['status']=='ready','先在当前条件下选一个通过硬条件核对的副本')
     r=trial['resource'];rid=r['id'];key_=''
     if desk=='scene':
+        if rid.startswith(('model:','kit:')):
+            import matcher
+            need(matcher.current(c,rid)['version']==r['version'],'目录原件已更新，请重新试用',409)
         if rid.startswith('model:'):key_=rid[6:]
         elif rid.startswith('kit:'):key_='k:'+rid[4:]
         elif rid.startswith('made:') and r.get('media',{}).get('ext')=='glb':
@@ -126,4 +129,3 @@ def ack(c,d,config):
     c.execute("update transfers set receipt=?,state=? where id=?",(note,st,x['id']))
     c.execute('insert into transfers_log(id,project,node,origin,state,note,at) values(?,?,?,?,?,?,?)',(x['id'],x['project'],x['node'],origin,st,note,now()))
     return dict(received=True)
-

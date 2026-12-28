@@ -347,6 +347,14 @@ function historyLog(){
  <details><summary>核对记录</summary><pre class="detail">${esc(JSON.stringify(x.info,null,2))}</pre></details></div>`).join('')}`)
 }
 function currentGap(id){const g=v.node.gaps.find(g=>g.id===id);if(!g)throw Error('未在本分支找到缺口');return g}
+async function findPart(id){
+ const where=$('#partResults'), q=value('partQuery').trim();
+ const result=await api('search',{...curr(),role:'素材',q,limit:50});
+ const rows=result.items.map(x=>x.resource).filter(r=>/^(model|kit):/.test(r.id));
+ where.innerHTML=rows.map(r=>`<div class="row wrap between note">
+ <b>${esc(r.name)}</b><small>${esc(r.rights)}</small>
+ ${btn('returnPart','送回待验收','btn','',''+id,'data-id="'+esc(r.id)+'" data-version="'+esc(r.version)+'"')}</div>`).join('')||'未找到可试装的场景件，请更换关键词。';
+}
 function gapDetail(id){
  modal.dataset.ticket=id;
  const g=currentGap(id),stale=v.basis!==g.basis,open=['open','reopened'].includes(g.state);
@@ -359,6 +367,7 @@ function gapDetail(id){
  <p class="hint">${esc(g.reason)}<br>登记前查过 ${fmt(g.lookup.scanned)} 条本机记录，${esc(g.lookup.role||'全部用途')}命中 ${g.lookup.matches} 条。${g.lookup.sources.some(x=>x.status!=='已索引'&&x.status!=='本地更新')?'部分来源离线，请核对时效。':''}</p>
  ${blocked?`<div class="hint warn">${stale?'这是旧条件下的回件，不会替换当前分支。请按新条件登记。':'这一项已保留，请先解除保留。'}</div>`:''}
  ${r?`<article class="note stack sm"><h3>${esc(r.name)}</h3>${r.asset?`<img class="supplier" alt="模型预览" src="${url('preview',{sha:r.asset.sha})}">`:''}
+ ${r.id.startsWith('model:')?`<img class="supplier" alt="场景件预览" src="${url('thumb',{id:r.id})}">`:''}
  <div class="detail">${esc(r.body)}</div><p class="small">${esc(r.origin)}　${esc(r.rights)}</p><p class="small break">${esc(r.proof)}</p>
  <div class="chips">${attrs(r)}</div>${r.url?link('打开来源',r.url):''}
  ${r.asset?`<small>目录 ${r.asset.details.feed}　通过采集规则 ${r.asset.details.eligible}　标题候选 ${r.asset.details.finalists}</small>`:''}
@@ -368,6 +377,10 @@ function gapDetail(id){
  ${!blocked&&g.state==='trial'?btn('toTrial','查看试用副本','primary','next'):''}
  ${!blocked&&open?`<div class="stack sm">
  <div class="row wrap">
+ ${v.project.profile.id==='scene'&&sys.radar?`<div class="stack sm full">
+ <b>从场景目录回件</b><small>雷达文章仅供参考。先核对下面的情报快照，再选一个有实物的模型或构件。</small>
+ <div class="searchline">${input('partQuery','','例如 推拉门')}${btn('findPart','查找场景件','btn','search',id)}</div>
+ <div id="partResults" class="stack sm"></div>${link('打开前沿雷达',sys.radar+'/')}</div>`:''}
  ${packed?btn('acquire',active?'拾藏处理中…':job?.error?'用拾藏重试本单':'用拾藏联网筛选并下载','primary','down',id,active?'disabled':''):''}
  ${sys.feeds.map(x=>btn('collect',x,'soft','down',id,'data-provider="'+esc(x)+'"')).join('')}
  ${btn('stage','手工登记回件','btn','plus',id)+btn('importReceipt','读入回件包','btn','file',id)}
@@ -488,14 +501,15 @@ async function research(id='',q=''){
 }
 async function setup(){
  view='setup';const acc=await api('acceptance');
- layout(`<div class="wrapin stack"><div>${heading('接入与验收','领域通过配置扩展。源库只读，试用、采纳与回件在本机单独记账。',btn('importProfile','导入领域','primary','plus'))}
+ layout(`<div class="wrapin stack"><div>${heading('接入与验收','领域通过配置扩展。源库只读，试用、采纳与回件在本机单独记账。',(sys.radar?btn('syncLocal','同步模型与雷达','btn'):'')+btn('importProfile','导入领域','primary','plus'))}
  <section class="panel pad stack">${title('已装入的领域',link('接口约定','/contract.json'))}
  ${sys.profiles.map(p=>`<div class="row top wrap"><div class="square">${ic(domains[p.id]||'box')}</div>
  <div class="grow"><h4>${esc(p.name)} <small>${esc(p.id)} · ${p.version}</small></h4><p class="quiet">${esc(p.levels.join('　›　'))}</p></div>
  <a href="${esc(url('template',{id:p.id}))}" class="btnlink" download>下载配置</a>${btn('example','试用','btn','next',p.id)}</div>`).join('')}<input id="profileFile" type="file" hidden accept=".json"></section></div>
  <div class="sourcegrid">${['local','leads'].map(stream=>`<div class="panel"><h3 class="mb">${stream==='local'?'本机资源':'情报快照'}</h3>${sys.sources.filter(s=>s.stream===stream).map(s=>`<div class="entry row between"><div class="grow"><b>${esc(s.name)}</b><p>${esc(s.status)}　${dt(s.at)}</p></div><span class="counter">${fmt(s.count)}</span></div>`).join('')}</div>`).join('')}</div>
  <section class="panel pad stack">${title('原工具入口')}<div class="row wrap">
- ${Object.entries(sys.hosts).filter(([u])=>u.includes('127.0.0.1')).map(([u,a])=>a.map(k=>link(({scene:u.endsWith('5182')?'工坊试点':'编辑器-场景搭建',writing:'工作台-写作',code:'工作台-工程管理',canvas:'画布-概念关联',sources:'资料来源',radar:'情报收件台'})[k],u+(({code:'/engineering.html',sources:'/sources.html',scene:u.endsWith('5182')?'/?pilot=1':'/?demo=empty'})[k]||'/'),'btnlink')).join('')).join('')}</div>
+ ${sys.radar?link('前沿雷达',sys.radar+'/','btnlink'):''}
+ ${Object.entries(sys.hosts).filter(([u])=>u.includes('127.0.0.1')).map(([u,a])=>a.map(k=>link(({scene:'编辑器-场景搭建',writing:'工作台-写作',code:'工作台-工程管理',canvas:'画布-概念关联',sources:'资料来源',radar:'情报收件台'})[k],u+(({code:'/engineering.html',sources:'/sources.html',scene:'/?pilot=1'})[k]||'/'),'btnlink')).join('')).join('')}</div>
  <p class="small">在原工具点击“创作助手”发起连接，底座才会出现送回按钮。原工具确认后才会放入副本。</p></section>
  <section class="panel pad stack">${title('验收记录',tag(acc.status,acc.passed?'green':''))}<p class="small">${esc(acc.at||'')} ${esc(acc.summary||'')}</p>
  ${acc.groups.map(g=>`<article class="note"><div class="row between"><b>${esc(g.name)}</b>${tag(g.result,g.ok?'green':'orange')}</div><p class="small mt">${esc(g.note)}</p></article>`).join('')}
@@ -709,6 +723,8 @@ async function decide(a,b,el){
     return reason('登记当前缺口','先保存当前查库范围与未采用原因，随后自动查情报快照。','登记并查情报',async why=>{await change('gap',{why,role:role||'素材'});gapDetail(v.node.gaps.at(-1).id)})
  }
  case 'gapDetail':return gapDetail(b);
+ case 'findPart':return findPart(b);
+ case 'returnPart':return gapOp('stage',b,{catalogId:el.dataset.id,version:el.dataset.version});
  case 'stage':return resourceForm('stage',b);
  case 'lead':return resourceForm('stage',b,currentGap(b).discovery.items[+el.dataset.index]);
  case 'approve':return gapOp(a,b,{review:check('review'),why:value('reason'),version:currentGap(b).pending.version});
@@ -719,6 +735,11 @@ async function decide(a,b,el){
  case 'acquire':perform(b).catch(e=>toast(e.message,true));return;
  case 'importReceipt':return $('#receiptFile').click();
  case 'inboxItem':{const g=inboxRows.find(x=>x.id===b);return openProject(g.project,g.node,b)}
+ case 'syncLocal':{
+    const report=await post('sync-local',{});
+    await refresh();await setup();
+    return toast(report.map(([name,count,status])=>name+' '+count+' · '+status).join(' / '));
+ }
  case 'reload':await refresh();return inbox();
  case 'role':if(view==='desk'){role=b;group='';page=0;return renderDesk()}filters.role=b;filters.offset=0;return shelf();
  case 'page':if(view==='desk'){page=+b;await renderDesk();$('#results').scrollIntoView();return}filters.offset=+b;return shelf();
@@ -789,5 +810,3 @@ window.addEventListener('popstate',()=>guarded(()=>navigate(location.hash.slice(
    await navigate(hash||'home',true)
  }
 })().catch(e=>{root.innerHTML=`<div class="wrapin">${empty('没有打开这条记录',e.message)}<a class="btnlink mt" href="/">回到工作台</a></div>`});
-
-

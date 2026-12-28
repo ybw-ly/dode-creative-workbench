@@ -13,6 +13,13 @@ def fetch_local(endpoint,max_size=25_000_000):
         data=res.read(max_size+1)
         need(len(data)<=max_size)
         return json.loads(data)
+def catalog_allowed(store,conf):
+    if not conf:return False
+    endpoint=conf.get('endpoint','')
+    return endpoint in ('http://127.0.0.1:5181/api/catalog','http://127.0.0.1:5182/api/catalog') or (
+        os.getenv('DODE_RUNTIME') and endpoint=='http://127.0.0.1:'+os.environ['STUDIO_PORT']+'/api/catalog'
+        and 'scene' in store.hosts.get(endpoint.removesuffix('/api/catalog'),[]))
+
 def models(s):
     raw=load(s['file']) if s.get('file') else fetch_local(s['endpoint'])
     proofs={r['name']:r for r in s.get('proofs',[])}
@@ -29,7 +36,7 @@ def models(s):
         if m.get('no'): tags.append(str(m['no']))
         yield record(id='model:'+m['key'],scope=s['scope'],name=m['name'],source=s['name'],origin=m['key'],tags=tags,access='本地',
              rights=m.get('license') or '原馆待核',body=m.get('desc',''),level=m.get('family',''),proof=proof,attrs=attrs,
-             stamp=str(raw.get('revision','')),parents=[m['group']] if m.get('group') else [])
+             stamp=str(m.get('revision',raw.get('revision',''))),parents=[m['group']] if m.get('group') else [])
 def kit(s):
     js=Path(s['path']).read_text('utf8').split('export const recipes=[')[1].split('].map')[0]
     for k,title,tags in re.findall(r"\['([^']+)','([^']+)','([^']+)',[\d.]+\]",js):
@@ -95,7 +102,7 @@ def refresh(c,base,conf=None,only=None):
                         sha=z['asset']['sha'];need(z['id']=='bundle:'+sha and re.fullmatch(r'[a-f0-9]{64}',sha))
                         need(digest((Path(base)/'bundles'/sha/'model.glb').read_bytes())==sha,'未找到验收模型')
             else: data=list(ADAPTERS[kind](s))
-            need(data and len(data)==len(set(r['id'] for r in data)),'来源为空或标识重复')
+            need((data or kind=='radar') and len(data)==len(set(r['id'] for r in data)),'来源为空或标识重复')
             ver=digest([(r['id'],r['version']) for r in data])[:16]
             c.execute('savepoint refresh_one')
             c.execute('delete from entries where source=?',(name,))
@@ -129,4 +136,3 @@ def weave(p,field=None):
              enabled=True,priority=2,rev=p['rev'],version=0,desk=p['profile']['desk'],origin=(r['source']+' / '+r['origin']+' @'+r['version'])[:250],body=body[:100000]))
     need(items,'请先采纳一个方案')
     return {'format':'weave-sources-1','items':items}
-

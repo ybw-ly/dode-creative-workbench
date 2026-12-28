@@ -78,8 +78,10 @@ def approve(c,p,n,g,d):
     ev=matcher.evaluate(r,n)
     need(ev['status']=='ready','硬条件有冲突或缺证，请退回补齐后再验收',422)
     row=c.execute("select payload from entries where id=? and stream='local'",(r['id'],)).fetchone()
+    if r['id'].startswith(('model:','kit:')):
+        need(row,'目录中的原件已移除，请退回候选',409)
     if row:
-        prev=json.loads(row[0]); need(prev['stamp']==r['stamp'],'已有标识对应另一份内容',409)
+        prev=json.loads(row[0]); need(prev['version']==r['version'],'已有标识对应另一份内容',409)
         r=prev
     else: sources.write(c,r)
     g.pop('pending')
@@ -130,4 +132,3 @@ def collect(p,n,g,provider,allow_loopback=False):
         except (ValueError,Problem,KeyError,OSError,TypeError):
             continue
     raise Problem('已筛查该源，未发现满足来源、许可、完整性和硬条件的内容',422)
-

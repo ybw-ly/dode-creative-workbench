@@ -2,7 +2,7 @@
 ;(()=>{
 'use strict'
 if(window.creationBridge||!['localhost','127.0.0.1'].includes(location.hostname))return
-const service='http://127.0.0.1:8826'
+const service='http://127.0.0.1:'+(document.documentElement.dataset.basePort||'8826')
 const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el}
 const button=(label,id,fn)=>{const b=make('button',label);b.type='button';b.id=id;b.onclick=fn;return b}
 const requireOk=(ok,why)=>{if(!ok)throw Error(why)}
@@ -212,5 +212,3 @@ function install(cfg){
 }
 window.creationBridge={install,bodyOf,requireOk}
 })()
-
-

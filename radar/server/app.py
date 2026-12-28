@@ -218,6 +218,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(404, b"not found", "text/plain; charset=utf-8")
                 return True
             body = fp.read_bytes()
+            if name=='index.html' and os.getenv('BASE_PORT') and os.getenv('RADAR_PORT'):
+                links = ''.join(f'<a href="http://127.0.0.1:{int(os.environ[key])}/{suffix}" target="_blank" rel="noopener">{label}</a>'
+                                for key,suffix,label in [('RADAR_PORT','','场景收件箱'),('BASE_PORT','#inbox','底座回件')])
+                body=body.replace(b'</nav>',links.encode()+b'</nav>',1)
         except OSError:
             self._send(404, b"not found", "text/plain; charset=utf-8")
             return True
