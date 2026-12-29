@@ -67,7 +67,10 @@ def main():
     parser.add_argument('--install', action='store_true', help='Install dependencies and rebuild before starting')
     parser.add_argument('--check', action='store_true', help='Run a local smoke test and exit')
     parser.add_argument('--browser', action='store_true', help='Include Playwright checks in the temporary environment')
+    parser.add_argument('--render', metavar='NEW_DIR', help='Include local AI and Cycles, save to a new directory')
     args = parser.parse_args()
+    if args.render:
+        args.browser = True
     if args.browser:
         args.check = True
     if args.install:
@@ -150,7 +153,7 @@ def main():
                 raise SystemExit('拆件失败')
             subprocess.run([str(PY), '-IB', '-X', 'utf8', str(ROOT/'tests/check_links.py')], env=env, check=True)
             if args.browser:
-                subprocess.run([sys.executable, '-B', '-X', 'utf8', str(ROOT/'tests/browser.py')], env=env, check=True)
+                subprocess.run([sys.executable, '-B', '-X', 'utf8', str(ROOT/'tests/browser.py'), *([args.render] if args.render else [])], env=env, check=True)
             print('OK · 四个服务、底座索引、示例目录、保存复开、图片拆件')
             return
         print('按 Ctrl+C 退出。', flush=True)

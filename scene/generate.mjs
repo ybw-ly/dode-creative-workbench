@@ -6,7 +6,7 @@ import fs from 'node:fs'
 globalThis.FileReader=class {
  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend()}
 }
-const targets=['plate','bridge','stairs','rail','portal','mast','column','pipe','bend','cable','beacon','crate','drum','deck','wall','pad','box','cyl','cap','sphere','cone','ramp','tube','hex']
+const targets=['plate','bridge','stairs','rail','portal','mast','column','pipe','bend','cable','beacon','crate','drum','deck','wall','slider','pad','box','cyl','cap','sphere','cone','ramp','tube','hex']
 const shapes=new Map()
 fs.mkdirSync('dist/library',{recursive:true})
 for(const id of targets){
@@ -22,7 +22,7 @@ for(const id of targets){
 const items=[]
 for(const [id,name,key,cn] of [
  ['platform','Platform','deck','装载台'],['tower','Tower','mast','塔台'],['meter','Meter','beacon','示例仪表'],
- ['sci-fi-airlock-door','Airlock Door','portal','舱门'],['sci-fi-sliding-door','Sliding Door','wall','推拉门'],
+ ['sci-fi-airlock-door','Airlock Door','portal','舱门'],['sci-fi-sliding-door','Sliding Door','slider','推拉门'],
  ['sci-fi-cargo-crate','Cargo Crate','crate','货箱'],['sci-fi-fuel-barrel','Fuel Barrel','drum','油桶']
 ]){
  const data=await new GLTFExporter().parseAsync(shapes.get(key),{binary:true})

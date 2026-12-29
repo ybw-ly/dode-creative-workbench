@@ -73,7 +73,7 @@ export function sample(code,library){
   d.bench.camera={pos:[11.8,11.85,19.8],target:[0,1.22,0],fov:36.75,type:'perspective',span:15.1}
   d.bench.style='rescue';d.bench.grid=false
   part(mothers.X,-.54,1.26,5.48,-12)
-  part(mothers.T,-5.43,-2.62,4.85,32)
+  part(mothers.T,-5.43,-2.62,2.35,32)
   part('k:portal',2.97,-4.31,5.36,0,0,'auto','七号密封闸')
   part('k:wall',-1.33,-4.55,3.34)
   part('k:wall',6.59,-4.55,1.8,0,0,'auto','舱壁板 · 右',{sy:1.57})

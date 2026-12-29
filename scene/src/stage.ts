@@ -486,6 +486,7 @@ export class Stage{
   if(width>8192||height>8192||height<64||width<64||width*height>33000000)throw Error('输出尺寸过大或过小，请调整格尺')
   const aspect=width/height
   const project=snapshot(d,originalCam,this.ui.mode,this.ui.grid,this.ui.cast)
+  project.bench.tab='3d'
   const gridBackup=this.grid,clean=new T.Scene()
   let result,grid
   this.busy=true

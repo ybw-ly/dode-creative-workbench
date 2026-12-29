@@ -90,6 +90,22 @@ export function kit(id){
   for(const [d,dep,r]of [[1.17,.161,'rail'],[.99,.28,'black'],[.78,.36,'oxide'],[.58,.395,'rail'],[.4,.415,'black'],[.193,.43,'light']])c(0,1.72,.201,d,dep,r,12,1,half)
   for(let i=0;i<8;i++)c(Math.cos(i*Math.PI/4)*.47,1.72+Math.sin(i*Math.PI/4)*.47,.358,.085,.067,'trim',6,1,half)
   break
+ case 'slider':
+  // Static centre-opening door with twin runners and recessed sight panels.
+  for(const y of [.08,3.06])p(0,y,0,4,.16,.67,'rail',.07)
+  for(const s of side){
+   p(1.82*s,1.55,0,.36,3.1,.59,'rail',.07)
+   b(1.82*s,1.56,.31,.14,2.38,.06,'oxide')
+   b(.83*s,1.55,0,1.6,2.84,.25,'black')
+   p(.83*s,1.55,.12,1.48,2.71,.17,'base',.06)
+   b(.83*s,2.06,.23,1.15,.65,.08,'black')
+   b(.83*s,2.06,.28,1.01,.49,.035,'pool')
+   b(.83*s,1.55,.23,1.45,.16,.06,'oxide')
+   b(.24*s,1.23,.27,.09,.42,.1,'trim')
+   for(const y of [.43,.55,.67])b(.96*s,y,.22,.84,.055,.04,'rail')
+  }
+  b(0,3.07,.35,1.12,.08,.04,'light')
+  break
  case 'wall':
   b(0,1.48,0,4,2.96,.46,'rail')
   for(let j=0;j<4;j++){

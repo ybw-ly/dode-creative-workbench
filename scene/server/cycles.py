@@ -124,7 +124,7 @@ def area(label,delta,height,width,power,color):
 area('主光',0,2.05,1.14,232,(1.,.902,.77))
 area('填光',116,.86,2.4,56,(.59,.78,1.))
 area('轮廓光',215,1.2,.91,165,(.74,.9,1.))
-sc['工坊工程']=str(folder/'编辑工程.battlemap.json');sc['材质方案']=str(job['style'])
+sc['工坊工程']='//编辑工程.battlemap.json';sc['材质方案']=str(job['style'])
 sc.render.filepath='//统一渲染.png'
 bpy.context.view_layer.update()
 for s in bpy.context.screen.areas if bpy.context.screen else []:
